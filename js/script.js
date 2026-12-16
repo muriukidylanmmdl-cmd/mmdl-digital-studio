@@ -1,51 +1,51 @@
+document.addEventListener("DOMContentLoaded", function () {
 
-// MMDL DIGITAL STUDIO
-
-// Mobile navigation
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-if (menuToggle && navLinks) {
-  menuToggle.addEventListener("click", () => {
-    const open = navLinks.classList.toggle("show");
-    menuToggle.setAttribute("aria-expanded", String(open));
-    menuToggle.textContent = open ? "✕" : "☰";
+  // Automatically update footer year
+  document.querySelectorAll(".year").forEach(function (element) {
+    element.textContent = new Date().getFullYear();
   });
-}
 
-// Footer year
-const year = document.getElementById("year");
-if (year) year.textContent = new Date().getFullYear();
+  // Mobile navigation
+  const menuBtn = document.getElementById("menuBtn");
+  const nav = document.getElementById("nav");
 
-// Theme controls
-const themeButtons = document.querySelectorAll("[data-theme-choice]");
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", function () {
+      nav.classList.toggle("open");
+      menuBtn.textContent = nav.classList.contains("open") ? "✕" : "☰";
+    });
+  }
 
-function setTheme(theme) {
-  const selected = theme === "dark" ? "dark" : "light";
+  // Theme selection
+  const themeButtons = document.querySelectorAll("[data-theme-choice]");
 
-  document.documentElement.dataset.theme = selected;
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
 
-  themeButtons.forEach(button => {
-    const active = button.dataset.themeChoice === selected;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
+    try {
+      localStorage.setItem("mmdl-theme", theme);
+    } catch (error) {}
+
+    themeButtons.forEach(function (button) {
+      button.classList.toggle(
+        "selected",
+        button.dataset.themeChoice === theme
+      );
+    });
+  }
+
+  let savedTheme = "light";
 
   try {
-    localStorage.setItem("mmdl-theme", selected);
+    savedTheme = localStorage.getItem("mmdl-theme") || "light";
   } catch (error) {}
-}
 
-let initialTheme = "light";
+  applyTheme(savedTheme);
 
-try {
-  initialTheme = localStorage.getItem("mmdl-theme") || "light";
-} catch (error) {}
-
-setTheme(initialTheme);
-
-themeButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    setTheme(button.dataset.themeChoice);
+  themeButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      applyTheme(button.dataset.themeChoice);
+    });
   });
+
 });
