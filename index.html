@@ -1,230 +1,83 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07152F">
-  <meta name="description" content="MMDL Digital Studio — graphic design, video editing, gaming graphics and digital creative services.">
   <title>MMDL Digital Studio | Home</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
 <body>
-
-<header class="site-header">
-  <nav class="navbar container">
-    <a class="brand" href="index.html">MMDL<span>.</span></a>
-
-    <button class="menu-toggle" id="menuToggle"
-      aria-label="Open navigation" aria-expanded="false">
-      ☰
-    </button>
-
-    <div class="nav-links" id="navLinks">
-      <a class="active" href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </div>
-
+<header class="header">
+  <a class="logo" href="index.html">MMDL<span>.</span></a>
+  <button class="menu-btn" id="menuBtn">☰</button>
+  <nav id="nav">
+    <a class="active" href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
     <div class="theme-controls">
-      <button class="theme-toggle" data-theme-choice="light"
-        type="button" aria-label="Light mode" title="Light mode">
-        ☀️
-      </button>
-
-      <button class="theme-toggle" data-theme-choice="dark"
-        type="button" aria-label="Dark mode" title="Dark mode">
-        🌙
-      </button>
+      <button data-theme-choice="light">☀️ Light</button>
+      <button data-theme-choice="dark">🌙 Dark</button>
     </div>
-
-    <a class="nav-cta" href="contact.html">
-      Start a Project <span>↗</span>
-    </a>
+    <a class="nav-cta" href="contact.html">Get Started ↗</a>
   </nav>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <p class="eyebrow"><span class="eyebrow-line"></span> DIGITAL CREATIVE STUDIO</p>
-        <h1>Ideas into<br><span>digital impact.</span></h1>
-
-        <p class="hero-description">
-          We help businesses, creators and gaming communities
-          stand out through thoughtful design and creative digital media.
-        </p>
-
-        <div class="hero-buttons">
-          <a class="button button-primary" href="services.html">Explore Services <span>→</span></a>
-          <a class="button button-outline" href="portfolio.html">View Our Work</a>
-        </div>
-
-        <div class="hero-note">
-          <span class="status-dot"></span>
-          Creative solutions. Digital possibilities.
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="visual-glow"></div>
-        <div class="visual-card">
-          <div class="visual-top">
-            <span class="visual-label">MMDL / CREATIVE</span>
-            <span class="visual-number">01—06</span>
-          </div>
-          <div class="visual-logo">MM<span>DL</span></div>
-          <div class="visual-bottom">
-            <span>DESIGN</span>
-            <span>MEDIA</span>
-            <span>CREATIVITY</span>
-          </div>
-        </div>
-        <div class="floating-tag">CREATIVITY MEETS TECHNOLOGY</div>
-      </div>
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">WELCOME TO MMDL DIGITAL STUDIO</span>
+    <h1>We Build Digital<br><span>Experiences.</span></h1>
+    <p>Creative design, modern websites and digital solutions that help ideas become reality.</p>
+    <div class="hero-buttons">
+      <a class="btn primary" href="contact.html">Start a Project ↗</a>
+      <a class="btn secondary" href="services.html">Explore Services</a>
     </div>
-  </section>
-
-  <section class="intro-section section-padding">
-    <div class="container intro-grid">
-      <div>
-        <p class="eyebrow dark-eyebrow">WHO WE ARE</p>
-        <h2>Creative thinking.<br>Meaningful results.</h2>
-      </div>
-      <div class="intro-copy">
-        <p>
-          MMDL Digital Studio is an online creative studio offering
-          digital design and media services for businesses, individuals,
-          content creators and gaming communities.
-        </p>
-        <a class="text-link" href="about.html">Discover our studio <span>→</span></a>
-      </div>
+    <div class="hero-note">✦ Creative thinking. Smart technology. Real results.</div>
+  </div>
+  <div class="hero-visual">
+    <div class="visual-card">
+      <div class="visual-top"><span>✦ MMDL STUDIO</span><span>● ● ●</span></div>
+      <div class="visual-orb"></div>
+      <h2>Think. Create.<br><span>Transform.</span></h2>
+      <p>Digital solutions without limits.</p>
+      <div class="visual-line"></div>
+      <div class="visual-bottom"><span>DESIGN</span><span>DEVELOPMENT</span><span>INNOVATION</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="services-preview section-padding">
-    <div class="container">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow dark-eyebrow">WHAT WE DO</p>
-          <h2>Our creative services</h2>
-        </div>
-        <a class="text-link" href="services.html">All services <span>→</span></a>
-      </div>
+<section class="stats">
+  <div><strong>01</strong><span>Creative vision</span></div>
+  <div><strong>02</strong><span>Modern technology</span></div>
+  <div><strong>03</strong><span>Digital innovation</span></div>
+  <div><strong>∞</strong><span>Possibilities</span></div>
+</section>
 
-      <div class="service-grid">
-        <article class="service-card">
-          <span class="service-icon">✳</span>
-          <span class="card-index">01</span>
-          <h3>Graphic Design</h3>
-          <p>Logos, posters, flyers and social media visuals that communicate clearly.</p>
-          <a href="services.html">Explore service →</a>
-        </article>
+<section class="section">
+  <div class="section-heading">
+    <span class="eyebrow">WHAT WE DO</span>
+    <h2>Turning ideas into <span>digital reality.</span></h2>
+    <p>We combine creativity and technology to deliver digital experiences.</p>
+  </div>
+  <div class="cards">
+    <article class="card"><div class="card-icon">✦</div><h3>Web Design</h3><p>Beautiful, responsive and professional website designs.</p><a href="services.html">Explore service →</a></article>
+    <article class="card"><div class="card-icon">⌘</div><h3>Web Development</h3><p>Modern websites built for performance and usability.</p><a href="services.html">Explore service →</a></article>
+    <article class="card"><div class="card-icon">◈</div><h3>Brand Identity</h3><p>Visual identities that help brands stand out.</p><a href="services.html">Explore service →</a></article>
+  </div>
+</section>
 
-        <article class="service-card">
-          <span class="service-icon">▶</span>
-          <span class="card-index">02</span>
-          <h3>Video Editing</h3>
-          <p>Engaging short videos, promotional content and gaming edits.</p>
-          <a href="services.html">Explore service →</a>
-        </article>
-
-        <article class="service-card">
-          <span class="service-icon">◇</span>
-          <span class="card-index">03</span>
-          <h3>Gaming Graphics</h3>
-          <p>Thumbnails, banners and creative identities for gaming communities.</p>
-          <a href="services.html">Explore service →</a>
-        </article>
-
-        <article class="service-card">
-          <span class="service-icon">▤</span>
-          <span class="card-index">04</span>
-          <h3>Document Services</h3>
-          <p>Neat document formatting, typing and presentation design.</p>
-          <a href="services.html">Explore service →</a>
-        </article>
-
-        <article class="service-card">
-          <span class="service-icon">◎</span>
-          <span class="card-index">05</span>
-          <h3>Social Media Support</h3>
-          <p>Prepared content and simple calendars to help brands stay active.</p>
-          <a href="services.html">Explore service →</a>
-        </article>
-
-        <article class="service-card service-card-dark">
-          <span class="service-icon">✦</span>
-          <span class="card-index">06</span>
-          <h3>Custom Projects</h3>
-          <p>Have a different idea? Let's discuss a creative solution for it.</p>
-          <a href="contact.html">Discuss your idea →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="work-preview section-padding">
-    <div class="container">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">OUR CREATIVE DIRECTION</p>
-          <h2>Work made to stand out.</h2>
-        </div>
-        <a class="text-link light-link" href="portfolio.html">View portfolio <span>→</span></a>
-      </div>
-
-      <div class="work-grid">
-        <div class="work-tile work-one">
-          <span>01 / BRAND DESIGN</span>
-          <h3>Build a memorable identity.</h3>
-        </div>
-        <div class="work-tile work-two">
-          <span>02 / GAMING CREATIVE</span>
-          <h3>Bring your community to life.</h3>
-        </div>
-        <div class="work-tile work-three">
-          <span>03 / DIGITAL MEDIA</span>
-          <h3>Make every message count.</h3>
-        </div>
-      </div>
-
-      <p class="portfolio-note">
-        These are introductory design categories, not claims of completed client projects.
-      </p>
-    </div>
-  </section>
-
-  <section class="cta-section section-padding">
-    <div class="container cta-box">
-      <div>
-        <p class="eyebrow">LET'S CREATE SOMETHING</p>
-        <h2>Your next idea<br>starts here.</h2>
-      </div>
-      <a class="button button-primary" href="contact.html">Start a Conversation <span>→</span></a>
-    </div>
-  </section>
+<section class="cta-section">
+  <span class="eyebrow">HAVE AN IDEA?</span>
+  <h2>Let's create something <span>great.</span></h2>
+  <p>Your next digital project starts here.</p>
+  <a class="btn primary" href="contact.html">Let's Talk ↗</a>
+</section>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-content">
-    <a class="brand footer-brand" href="index.html">MMDL<span>.</span></a>
-    <p>Creativity Meets Digital Possibility.</p>
-
-    <div class="footer-links">
-      <a href="services.html">Services</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="contact.html">Contact</a>
-    </div>
-
-    <small>© <span id="year"></span> MMDL Digital Studio. All rights reserved.</small>
-  </div>
-</footer>
-
+<footer><a class="logo" href="index.html">MMDL<span>.</span></a><p>Creating the future, one idea at a time.</p><small>© <span class="year"></span> MMDL Digital Studio.</small></footer>
 </body>
 </html>
