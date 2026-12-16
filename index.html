@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +16,8 @@
   <nav class="navbar container">
     <a class="brand" href="index.html">MMDL<span>.</span></a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation" aria-expanded="false">
       ☰
     </button>
 
@@ -28,7 +30,21 @@
       <a href="contact.html">Contact</a>
     </div>
 
-    <a class="nav-cta" href="contact.html">Start a Project <span>↗</span></a>
+    <div class="theme-controls">
+      <button class="theme-toggle" data-theme-choice="light"
+        type="button" aria-label="Light mode" title="Light mode">
+        ☀️
+      </button>
+
+      <button class="theme-toggle" data-theme-choice="dark"
+        type="button" aria-label="Dark mode" title="Dark mode">
+        🌙
+      </button>
+    </div>
+
+    <a class="nav-cta" href="contact.html">
+      Start a Project <span>↗</span>
+    </a>
   </nav>
 </header>
 
@@ -37,7 +53,6 @@
     <div class="container hero-grid">
       <div class="hero-content">
         <p class="eyebrow"><span class="eyebrow-line"></span> DIGITAL CREATIVE STUDIO</p>
-
         <h1>Ideas into<br><span>digital impact.</span></h1>
 
         <p class="hero-description">
@@ -200,15 +215,16 @@
   <div class="container footer-content">
     <a class="brand footer-brand" href="index.html">MMDL<span>.</span></a>
     <p>Creativity Meets Digital Possibility.</p>
+
     <div class="footer-links">
       <a href="services.html">Services</a>
       <a href="portfolio.html">Portfolio</a>
       <a href="contact.html">Contact</a>
     </div>
+
     <small>© <span id="year"></span> MMDL Digital Studio. All rights reserved.</small>
   </div>
 </footer>
 
 </body>
 </html>
-
