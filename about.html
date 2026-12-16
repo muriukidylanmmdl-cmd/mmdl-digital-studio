@@ -1,179 +1,35 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07152F">
-  <meta name="description" content="Discover the mission, values and creative vision of MMDL Digital Studio.">
-  <title>About Us | MMDL Digital Studio</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | MMDL Digital Studio</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
 </head>
 <body>
-
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="index.html" class="brand">MMDL<span>.</span></a>
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="services.html">Services</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="about.html" class="active">About</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-
-    <section class="page-hero">
-      <div class="container">
-        <p class="eyebrow">GET TO KNOW US</p>
-        <h1>Creativity meets<br><span>digital possibility.</span></h1>
-        <p>
-          MMDL Digital Studio is an online creative-services brand
-          built around ideas, digital creativity and practical solutions.
-        </p>
-        <a href="contact.html" class="btn btn-primary">Work With Us</a>
-      </div>
-    </section>
-
-    <section class="content-section">
-      <div class="container">
-
-        <div class="section-heading">
-          <p class="eyebrow">WHO WE ARE</p>
-          <h2>More than just digital services</h2>
-          <p>
-            We believe that every idea deserves an opportunity
-            to become something meaningful.
-          </p>
-        </div>
-
-        <div class="content-grid">
-
-          <article class="content-card">
-            <h3>Our Story</h3>
-            <p>
-              MMDL Digital Studio was created with a simple vision:
-              make creative digital services accessible to people
-              and businesses with ideas to share.
-            </p>
-            <p>
-              Our focus is on combining creativity, thoughtful design
-              and digital tools to help bring projects to life.
-            </p>
-          </article>
-
-          <article class="content-card">
-            <h3>Our Mission</h3>
-            <p>
-              To provide useful, creative and accessible digital
-              services that help individuals, businesses,
-              creators and communities present their ideas.
-            </p>
-          </article>
-
-          <article class="content-card">
-            <h3>Our Vision</h3>
-            <p>
-              To grow into a trusted digital creative studio,
-              connecting ideas and opportunities through
-              quality creative work.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="content-section" style="background:#f5f7fb;">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">OUR VALUES</p>
-          <h2>What guides our work</h2>
-        </div>
-
-        <div class="content-grid">
-
-          <article class="content-card">
-            <h3>Creativity</h3>
-            <p>
-              We value original thinking and fresh approaches
-              to every project.
-            </p>
-          </article>
-
-          <article class="content-card">
-            <h3>Quality</h3>
-            <p>
-              We aim for clear communication, careful work
-              and professional presentation.
-            </p>
-          </article>
-
-          <article class="content-card">
-            <h3>Reliability</h3>
-            <p>
-              We believe in discussing expectations clearly
-              and being transparent about what we can deliver.
-            </p>
-          </article>
-
-          <article class="content-card">
-            <h3>Innovation</h3>
-            <p>
-              We explore useful digital tools and new ideas
-              to improve creative possibilities.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="content-section">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">WHAT WE DO</p>
-          <h2>One studio. Multiple creative possibilities.</h2>
-          <p>
-            From visual identity to gaming graphics,
-            video editing and document presentation,
-            our services support different digital needs.
-          </p>
-          <a href="services.html" class="btn btn-primary">Explore Our Services</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section">
-      <div class="container">
-        <p class="eyebrow">YOUR IDEA STARTS HERE</p>
-        <h2>Let's create something together.</h2>
-        <p>
-          Have an idea, a business or a project?
-          We'd like to hear about it.
-        </p>
-        <a href="contact.html" class="btn btn-primary">Contact Us</a>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-content">
-      <div>
-        <a href="index.html" class="brand">MMDL<span>.</span></a>
-        <p>Creativity Meets Digital Possibility.</p>
-      </div>
-      <p>© <span id="year"></span> MMDL Digital Studio. All rights reserved.</p>
-    </div>
-  </footer>
-
+<header class="header">
+<a class="logo" href="index.html">MMDL<span>.</span></a>
+<button class="menu-btn" id="menuBtn">☰</button>
+<nav id="nav">
+<a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a class="active" href="about.html">About</a><a href="contact.html">Contact</a>
+<div class="theme-controls"><button data-theme-choice="light">☀️ Light</button><button data-theme-choice="dark">🌙 Dark</button></div>
+<a class="nav-cta" href="contact.html">Get Started ↗</a>
+</nav>
+</header>
+<main>
+<section class="page-hero"><span class="eyebrow">WHO WE ARE</span><h1>About <span>MMDL.</span></h1><p>A digital studio built around creativity, technology and possibility.</p></section>
+<section class="section about-layout">
+<div><span class="eyebrow">OUR STORY</span><h2>Ideas deserve to become <span>reality.</span></h2><p>MMDL Digital Studio is an online creative studio focused on digital design, web development and modern technology.</p><p>Our goal is to help individuals, creators and businesses establish a stronger digital presence through thoughtful design and practical solutions.</p></div>
+<div class="about-visual"><div class="about-symbol">M<span>.</span></div><p>CREATIVITY × TECHNOLOGY</p></div>
+</section>
+<section class="section values-section"><div class="section-heading"><span class="eyebrow">WHAT DRIVES US</span><h2>Our <span>Values.</span></h2></div><div class="cards">
+<article class="card"><div class="card-icon">✦</div><h3>Creativity</h3><p>We approach every idea with imagination and an open mind.</p></article>
+<article class="card"><div class="card-icon">◎</div><h3>Quality</h3><p>We value clear communication and thoughtful execution.</p></article>
+<article class="card"><div class="card-icon">◈</div><h3>Innovation</h3><p>We explore modern tools and technology to solve problems.</p></article>
+</div></section>
+<section class="cta-section"><h2>Ready to create something?</h2><a class="btn primary" href="contact.html">Contact MMDL ↗</a></section>
+</main>
+<footer><a class="logo" href="index.html">MMDL<span>.</span></a><p>Creating the future, one idea at a time.</p><small>© <span class="year"></span> MMDL Digital Studio.</small></footer>
 </body>
 </html>
