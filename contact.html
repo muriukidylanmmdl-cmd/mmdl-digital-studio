@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152F">
+  <meta name="description" content="Contact MMDL Digital Studio about graphic design, video editing, gaming graphics and other creative projects.">
+  <title>Contact | MMDL Digital Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">MMDL<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">LET'S TALK</p>
+        <h1>Have an idea?<br><span>Let's make it happen.</span></h1>
+        <p>
+          Tell us about your project, ask a question
+          or request a service.
+        </p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="eyebrow">GET IN TOUCH</p>
+          <h2>Start a conversation</h2>
+          <p>
+            Complete the enquiry form and prepare a message
+            for MMDL Digital Studio.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+
+          <div class="contact-info">
+            <h3>Let's create something great.</h3>
+            <p>
+              We welcome enquiries from businesses,
+              creators, gaming communities and individuals.
+            </p>
+
+            <div class="contact-detail">
+              <strong>Studio</strong>
+              <p>MMDL Digital Studio</p>
+            </div>
+
+            <div class="contact-detail">
+              <strong>Operating area</strong>
+              <p>Online — Burundi and international customers</p>
+            </div>
+
+            <div class="contact-detail">
+              <strong>Services</strong>
+              <p>Design, video editing, gaming graphics,
+              document services and more.</p>
+            </div>
+
+            <div class="contact-detail">
+              <strong>Response</strong>
+              <p>We aim to respond to enquiries as soon as possible.</p>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h3>Send a project enquiry</h3>
+
+            <form id="contactForm" class="contact-form">
+
+              <div>
+                <label for="customerName">Your name</label>
+                <input
+                  type="text"
+                  id="customerName"
+                  name="name"
+                  placeholder="Enter your name"
+                  required>
+              </div>
+
+              <div>
+                <label for="customerEmail">Email address</label>
+                <input
+                  type="email"
+                  id="customerEmail"
+                  name="email"
+                  placeholder="you@example.com"
+                  required>
+              </div>
+
+              <div>
+                <label for="customerService">Service required</label>
+                <select id="customerService" name="service" required>
+                  <option value="">Select a service</option>
+                  <option value="Graphic Design">Graphic Design</option>
+                  <option value="Video Editing">Video Editing</option>
+                  <option value="Gaming Graphics">Gaming Graphics</option>
+                  <option value="Document Services">Document Services</option>
+                  <option value="Social Media Support">Social Media Support</option>
+                  <option value="Custom Project">Custom Project</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="customerMessage">Tell us about your project</label>
+                <textarea
+                  id="customerMessage"
+                  name="message"
+                  rows="6"
+                  placeholder="Describe what you want us to create..."
+                  required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Prepare Enquiry
+              </button>
+
+              <p id="formMessage" class="form-message"
+                aria-live="polite"></p>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <p class="eyebrow">MMDL DIGITAL STUDIO</p>
+        <h2>Creativity Meets Digital Possibility.</h2>
+        <p>Your next project can start with one conversation.</p>
+        <a href="services.html" class="btn btn-primary">Explore Services</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <a href="index.html" class="brand">MMDL<span>.</span></a>
+        <p>Creativity Meets Digital Possibility.</p>
+      </div>
+      <p>© <span id="year"></span> MMDL Digital Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
