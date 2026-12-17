@@ -1,62 +1,104 @@
-document.addEventListener("DOMContentLoaded", async function () {
-  const client = window.mmdlSupabase;
-  const nav = document.getElementById("nav");
-  if (!client || !nav) return;
+(() => {
+  async function initAccountNav() {
+    const client = window.mmdlSupabase;
+    const nav = document.getElementById("nav");
+    if (!client || !nav || nav.dataset.accountNavReady === "true") return;
+    nav.dataset.accountNavReady = "true";
 
-  const signInLink = Array.from(nav.querySelectorAll('a')).find(a => /sign in/i.test(a.textContent));
-  const profile = document.createElement("div");
-  profile.className = "account-nav";
-  profile.innerHTML = '<button class="account-trigger" type="button" aria-expanded="false"><span class="account-avatar">M</span><span class="account-label">My account</span><span class="account-chevron">▾</span></button><div class="account-dropdown" hidden><strong class="account-name">My account</strong><span class="account-email"></span><a href="login.html" class="account-login">Sign in</a><button type="button" class="account-logout" hidden>Sign out</button></div>';
-  const trigger = profile.querySelector(".account-trigger");
-  const dropdown = profile.querySelector(".account-dropdown");
-  const name = profile.querySelector(".account-name");
-  const email = profile.querySelector(".account-email");
-  const login = profile.querySelector(".account-login");
-  const logout = profile.querySelector(".account-logout");
-  nav.insertBefore(profile, nav.querySelector(".theme-controls") || null);
+    const signInLink = Array.from(nav.querySelectorAll("a")).find(a =>
+      /sign in|login/i.test(a.textContent || "")
+    );
 
-  trigger.addEventListener("click", function () {
-    const open = dropdown.hidden;
-    dropdown.hidden = !open;
-    trigger.setAttribute("aria-expanded", String(open));
-  });
-  logout.addEventListener("click", async function () {
-    logout.disabled = true;
-    const result = await client.auth.signOut();
-    if (result.error) {
-      logout.disabled = false;
-      alert(result.error.message);
-      return;
+    const profile = document.createElement("div");
+    profile.className = "account-nav";
+    profile.innerHTML = `
+      <button class="account-trigger" type="button" aria-expanded="false">
+        <span class="account-avatar">M</span>
+        <span class="account-label">My account</span>
+        <span class="account-chevron">⌄</span>
+      </button>
+      <div class="account-dropdown" hidden>
+        <strong class="account-name">My account</strong>
+        <span class="account-email"></span>
+        <a class="account-login" href="login.html">Sign in</a>
+        <button class="account-logout" type="button" hidden>Sign out</button>
+      </div>`;
+
+    const trigger = profile.querySelector(".account-trigger");
+    const dropdown = profile.querySelector(".account-dropdown");
+    const nameEl = profile.querySelector(".account-name");
+    const emailEl = profile.querySelector(".account-email");
+    const avatarEl = profile.querySelector(".account-avatar");
+    const labelEl = profile.querySelector(".account-label");
+    const loginEl = profile.querySelector(".account-login");
+    const logoutEl = profile.querySelector(".account-logout");
+    const themeControls = nav.querySelector(".theme-controls");
+
+    nav.insertBefore(profile, themeControls || null);
+
+    trigger.addEventListener("click", () => {
+      const opening = dropdown.hidden;
+      dropdown.hidden = !opening;
+      trigger.setAttribute("aria-expanded", String(opening));
+    });
+
+    document.addEventListener("click", event => {
+      if (!profile.contains(event.target)) {
+        dropdown.hidden = true;
+        trigger.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    logoutEl.addEventListener("click", async () => {
+      logoutEl.disabled = true;
+      logoutEl.textContent = "Signing out...";
+      const { error } = await client.auth.signOut();
+      if (error) {
+        logoutEl.disabled = false;
+        logoutEl.textContent = "Sign out";
+        alert(error.message || "Could not sign out. Please try again.");
+        return;
+      }
+      window.location.href = "index.html";
+    });
+
+    function showUser(user) {
+      if (user) {
+        const displayName =
+          user.user_metadata?.full_name ||
+          user.user_metadata?.fullName ||
+          user.email?.split("@")[0] ||
+          "My account";
+
+        avatarEl.textContent = displayName.charAt(0).toUpperCase();
+        labelEl.textContent = displayName;
+        nameEl.textContent = displayName;
+        emailEl.textContent = user.email || "";
+        loginEl.hidden = true;
+        logoutEl.hidden = false;
+        if (signInLink) signInLink.hidden = true;
+      } else {
+        avatarEl.textContent = "M";
+        labelEl.textContent = "My account";
+        nameEl.textContent = "Welcome to MMDL";
+        emailEl.textContent = "Sign in to access your account";
+        loginEl.hidden = false;
+        logoutEl.hidden = true;
+        if (signInLink) signInLink.hidden = false;
+      }
     }
-    window.location.href = "index.html";
-  });
 
-  async function update(user) {
-    if (user) {
-      const displayName = user.user_metadata?.full_name || user.email?.split("@")[0] || "My account";
-      profile.classList.add("signed-in");
-      profile.querySelector(".account-avatar").textContent = displayName.charAt(0).toUpperCase();
-      profile.querySelector(".account-label").textContent = displayName;
-      name.textContent = displayName;
-      email.textContent = user.email || "";
-      login.hidden = true;
-      logout.hidden = false;
-      if (signInLink) signInLink.hidden = true;
-    } else {
-      profile.classList.remove("signed-in");
-      profile.querySelector(".account-avatar").textContent = "M";
-      profile.querySelector(".account-label").textContent = "My account";
-      name.textContent = "Welcome to MMDL";
-      email.textContent = "Sign in to access your account";
-      login.hidden = false;
-      logout.hidden = true;
-      if (signInLink) signInLink.hidden = false;
-    }
+    const { data, error } = await client.auth.getUser();
+    if (!error) showUser(data?.user || null);
+
+    client.auth.onAuthStateChange((_event, session) => {
+      showUser(session?.user || null);
+    });
   }
 
-  const initial = await client.auth.getUser();
-  await update(initial.data?.user || null);
-  client.auth.onAuthStateChange(function (_event, session) {
-    update(session?.user || null);
-  });
-});
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAccountNav, { once: true });
+  } else {
+    initAccountNav();
+  }
+})();
