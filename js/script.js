@@ -1,14 +1,11 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-  // Automatically update footer year
   document.querySelectorAll(".year").forEach(function (element) {
     element.textContent = new Date().getFullYear();
   });
 
-  // Mobile navigation
   const menuBtn = document.getElementById("menuBtn");
   const nav = document.getElementById("nav");
-
   if (menuBtn && nav) {
     menuBtn.addEventListener("click", function () {
       nav.classList.toggle("open");
@@ -16,11 +13,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // PWA installation prompt
   let installPrompt = null;
   const installButton = document.getElementById("installApp");
   const toast = document.getElementById("appToast");
-  function showAppToast(message) {
+  function showToast(message) {
     if (!toast) return;
     toast.textContent = message;
     toast.classList.add("show");
@@ -34,7 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (installButton) {
     installButton.addEventListener("click", async function () {
       if (!installPrompt) {
-        showAppToast("Use your browser menu and choose Add to Home screen.");
+        showToast("Use your browser menu and choose Add to Home screen.");
         return;
       }
       installPrompt.prompt();
@@ -45,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   window.addEventListener("appinstalled", function () {
     if (installButton) installButton.hidden = true;
-    showAppToast("MMDL has been installed.");
+    showToast("MMDL has been installed.");
   });
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     window.addEventListener("load", function () {
@@ -53,36 +49,34 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Theme selection
   const themeButtons = document.querySelectorAll("[data-theme-choice]");
-
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-
-    try {
-      localStorage.setItem("mmdl-theme", theme);
-    } catch (error) {}
-
+    try { localStorage.setItem("mmdl-theme", theme); } catch (error) {}
     themeButtons.forEach(function (button) {
-      button.classList.toggle(
-        "selected",
-        button.dataset.themeChoice === theme
-      );
+      button.classList.toggle("selected", button.dataset.themeChoice === theme);
     });
   }
-
   let savedTheme = "light";
-
-  try {
-    savedTheme = localStorage.getItem("mmdl-theme") || "light";
-  } catch (error) {}
-
+  try { savedTheme = localStorage.getItem("mmdl-theme") || "light"; } catch (error) {}
   applyTheme(savedTheme);
-
   themeButtons.forEach(function (button) {
     button.addEventListener("click", function () {
       applyTheme(button.dataset.themeChoice);
     });
   });
 
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      const tag = document.createElement("script");
+      tag.src = src;
+      tag.onload = resolve;
+      tag.onerror = reject;
+      document.head.appendChild(tag);
+    });
+  }
+  loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2")
+    .then(function () { return loadScript("js/supabase-config.js"); })
+    .then(function () { return loadScript("js/account-nav.js"); })
+    .catch(function () {});
 });
