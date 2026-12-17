@@ -182,3 +182,8 @@ nav>a{font-size:14px;padding:7px}
 .account-email{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .account-login,.account-logout{border:0;background:var(--blue);color:#fff;padding:9px 12px;border-radius:7px;text-align:center;font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
 @media(max-width:760px){.account-nav{display:flex;width:100%;margin:8px 0}.account-trigger{max-width:100%}.account-dropdown{left:0;right:auto}}
+
+/* Quick sign-in shortcut beside the mobile menu */
+.mobile-signin{display:none;text-decoration:none;align-items:center;justify-content:center;background:var(--blue);color:#fff!important;padding:9px 14px;border-radius:7px;font-size:13px;font-weight:700;white-space:nowrap}
+.mobile-signin[hidden]{display:none!important}
+@media(max-width:760px){.mobile-signin{display:inline-flex}.mobile-signin[hidden]{display:none!important}}

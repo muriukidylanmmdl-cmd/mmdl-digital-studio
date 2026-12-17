@@ -2,6 +2,7 @@
   async function initAccountNav() {
     const client = window.mmdlSupabase;
     const nav = document.getElementById("nav");
+    const quickSignIn = document.querySelector(".mobile-signin");
     if (!client || !nav || nav.dataset.accountNavReady === "true") return;
     nav.dataset.accountNavReady = "true";
 
@@ -77,6 +78,7 @@
         loginEl.hidden = true;
         logoutEl.hidden = false;
         if (signInLink) signInLink.hidden = true;
+        if (quickSignIn) quickSignIn.hidden = true;
       } else {
         avatarEl.textContent = "M";
         labelEl.textContent = "My account";
@@ -85,6 +87,7 @@
         loginEl.hidden = false;
         logoutEl.hidden = true;
         if (signInLink) signInLink.hidden = false;
+        if (quickSignIn) quickSignIn.hidden = false;
       }
     }
 
