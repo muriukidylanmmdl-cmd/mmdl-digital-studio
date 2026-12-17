@@ -1,19 +1,9 @@
-const CACHE_NAME = "mmdl-shell-v4";
+const CACHE_NAME = "mmdl-shell-v5";
 const APP_FILES = [
-  "./",
-  "./index.html",
-  "./services.html",
-  "./portfolio.html",
-  "./pricing.html",
-  "./about.html",
-  "./contact.html",
-  "./login.html",
-  "./register.html",
-  "./css/style.css",
-  "./js/script.js",
-  "./js/supabase-config.js",
-  "./js/auth.js",
-  "./manifest.webmanifest",
+  "./", "./index.html", "./services.html", "./portfolio.html",
+  "./pricing.html", "./about.html", "./contact.html", "./login.html",
+  "./register.html", "./css/style.css", "./js/script.js",
+  "./js/supabase-config.js", "./js/auth.js", "./manifest.webmanifest",
   "./assets/mmdl-icon.svg"
 ];
 self.addEventListener("install", event => {
