@@ -148,3 +148,10 @@ nav>a{font-size:14px;padding:7px}
 .price-card.featured{transform:none}
 .project-art{height:190px}
             }
+
+
+/* Installable app controls */
+.install-app-btn{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:13px 19px;font-weight:800;box-shadow:0 10px 30px rgba(0,70,180,.3);cursor:pointer}
+.install-app-btn[hidden]{display:none}
+.app-toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);z-index:60;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;box-shadow:var(--shadow);font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
+.app-toast.show{opacity:1}

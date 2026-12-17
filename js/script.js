@@ -16,6 +16,43 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // PWA installation prompt
+  let installPrompt = null;
+  const installButton = document.getElementById("installApp");
+  const toast = document.getElementById("appToast");
+  function showAppToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    window.setTimeout(() => toast.classList.remove("show"), 2800);
+  }
+  window.addEventListener("beforeinstallprompt", function (event) {
+    event.preventDefault();
+    installPrompt = event;
+    if (installButton) installButton.hidden = false;
+  });
+  if (installButton) {
+    installButton.addEventListener("click", async function () {
+      if (!installPrompt) {
+        showAppToast("Use your browser menu and choose Add to Home screen.");
+        return;
+      }
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      installButton.hidden = true;
+    });
+  }
+  window.addEventListener("appinstalled", function () {
+    if (installButton) installButton.hidden = true;
+    showAppToast("MMDL has been installed.");
+  });
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("service-worker.js").catch(function () {});
+    });
+  }
+
   // Theme selection
   const themeButtons = document.querySelectorAll("[data-theme-choice]");
 

@@ -1,0 +1,18 @@
+{
+  "name": "MMDL Digital Studio",
+  "short_name": "MMDL",
+  "description": "Creative design, modern websites and digital solutions.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08152b",
+  "theme_color": "#08152b",
+  "icons": [
+    {
+      "src": "assets/mmdl-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
