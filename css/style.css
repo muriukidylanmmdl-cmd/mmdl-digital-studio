@@ -1,60 +1,174 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08152b">
-  <meta name="description" content="MMDL Digital Studio — creative design, modern websites and digital solutions.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="assets/mmdl-icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/mmdl-icon.svg">
-<title>Services | MMDL Digital Studio</title>
-<link rel="stylesheet" href="css/style.css">
-<script src="js/script.js" defer></script>
-</head>
-<body>
-<header class="header">
-<a class="logo" href="index.html">MMDL<span>.</span></a>
-<button class="menu-btn" id="menuBtn">☰</button>
-<nav id="nav">
-<a href="index.html">Home</a><a class="active" href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a>
-<div class="theme-controls"><button data-theme-choice="light">☀️ Light</button><button data-theme-choice="dark">🌙 Dark</button></div>
-<a class="nav-cta" href="contact.html">Get Started ↗</a>
-</nav>
-</header>
-<main>
-<section class="page-hero"><span class="eyebrow">WHAT WE OFFER</span><h1>Our <span>Services.</span></h1><p>Digital solutions designed to bring your ideas to life.</p></section>
-<section class="section">
-<div class="cards">
-<article class="card"><div class="card-icon">✦</div><h3>Website Design</h3><p>Modern and visually engaging website layouts designed around your brand.</p></article>
-<article class="card"><div class="card-icon">⌘</div><h3>Website Development</h3><p>Responsive websites that work across phones, tablets and computers.</p></article>
-<article class="card"><div class="card-icon">◈</div><h3>Brand Identity</h3><p>Logo concepts, brand visuals and consistent digital identity.</p></article>
-<article class="card"><div class="card-icon">▧</div><h3>Graphic Design</h3><p>Creative digital graphics for businesses, campaigns and social media.</p></article>
-<article class="card"><div class="card-icon">◎</div><h3>Digital Consultation</h3><p>Guidance to help you plan and improve your digital presence.</p></article>
-<article class="card"><div class="card-icon">✧</div><h3>AI Solutions</h3><p>Explore practical ways to use AI tools in your digital projects.</p></article>
-</div>
-</section>
-<section class="cta-section"><h2>Have a project in mind?</h2><p>Let's discuss how we can help.</p><a class="btn primary" href="contact.html">Contact Us ↗</a></section>
-</main>
-<footer><a class="logo" href="index.html">MMDL<span>.</span></a><p>Creating the future, one idea at a time.</p><small>© <span class="year"></span> MMDL Digital Studio.</small></footer>
-<button class="install-app-btn" id="installApp" type="button" hidden>＋ Install MMDL</button>
-<div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
-</body>
-</html>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#f5f7fb;
+  --surface:#ffffff;
+  --text:#101a2c;
+  --muted:#68758a;
+  --blue:#176bff;
+  --cyan:#20d5e8;
+  --border:#e3e9f2;
+  --navy:#08152b;
+  --shadow:0 15px 45px rgba(20,40,80,.08);
+}
+
+[data-theme="dark"] {
+  --bg:#081321;
+  --surface:#101f33;
+  --text:#edf4ff;
+  --muted:#a4b3c9;
+  --border:#263950;
+  --shadow:0 15px 45px rgba(0,0,0,.2);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background .25s,color .25s}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+.header{height:auto;min-height:82px;padding:15px 7%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:29px;font-weight:800;letter-spacing:-2px}
+.logo span,.eyebrow{color:var(--blue)}
+nav{display:flex;align-items:center;gap:21px}
+nav>a{font-size:13px;font-weight:700;color:var(--muted);transition:.2s}
+nav>a:hover,nav>a.active{color:var(--blue)}
+.nav-cta{background:var(--blue);color:white!important;padding:11px 17px;border-radius:7px}
+.theme-controls{display:flex;gap:5px}
+.theme-controls button{background:var(--bg);color:var(--text);border:1px solid var(--border);padding:7px 9px;border-radius:6px;font-size:11px;cursor:pointer}
+.theme-controls button.selected{border-color:var(--blue);color:var(--blue)}
+.menu-btn{display:none;background:transparent;border:0;color:var(--text);font-size:27px;cursor:pointer}
+.hero{min-height:590px;padding:90px 9%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px;background:linear-gradient(120deg,#07152d,#0b2850 65%,#073c60);color:white;overflow:hidden}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px}
+.hero h1,.page-hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(44px,6vw,72px);line-height:1.08;letter-spacing:-3px;margin:20px 0}
+.hero h1 span,.page-hero h1 span,.section-heading h2 span,.cta-section h2 span,.about-layout h2 span,.contact-info h2 span{color:var(--cyan)}
+.hero-content>p{max-width:500px;color:#c1d0e4;font-size:17px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:7px;font-weight:700;font-size:13px;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:var(--blue);color:white}
+.btn.primary:hover,.nav-cta:hover{background:#0754db}
+.btn.secondary{border-color:#71839e;color:inherit}
+.hero-note{margin-top:35px;color:#9eb4d0;font-size:12px}
+.hero-visual{display:flex;justify-content:center;align-items:center}
+.visual-card{width:min(100%,390px);min-height:390px;padding:25px;background:linear-gradient(145deg,#142d50,#071326);border:1px solid #355578;border-radius:18px;box-shadow:0 30px 80px #020b1b;position:relative;overflow:hidden}
+.visual-top,.visual-bottom{display:flex;justify-content:space-between;font-size:9px;letter-spacing:1px;color:#a9c4e1}
+.visual-orb{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a5faff,#1b8fff 40%,#123c9e 70%);margin:30px auto 15px;box-shadow:0 0 70px #168fff88}
+.visual-card h2{font-family:'Space Grotesk';font-size:34px;line-height:1.1}
+.visual-card h2 span{color:var(--cyan)}
+.visual-card p{color:#a9c4e1;font-size:12px;margin:10px 0 20px}
+.visual-line{height:1px;background:#34516e;margin-bottom:15px}
+.stats{padding:30px 9%;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-bottom:1px solid var(--border)}
+.stats div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.stats strong{font-family:'Space Grotesk';font-size:26px;color:var(--blue)}
+.stats span{font-size:12px;color:var(--muted)}
+.section{padding:85px 9%}
+.section-heading{text-align:center;max-width:650px;margin:0 auto 45px}
+.section-heading h2,.about-layout h2,.contact-info h2{font-family:'Space Grotesk';font-size:clamp(30px,4vw,43px);line-height:1.2;margin:13px 0}
+.section-heading p,.section p,.contact-info>p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{padding:29px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);transition:transform .2s}
+.card:hover{transform:translateY(-5px)}
+.card-icon{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:#e8f1ff;color:var(--blue);font-size:24px;margin-bottom:22px}
+[data-theme="dark"] .card-icon{background:#18375a}
+.card h3,.project-info h3{font-family:'Space Grotesk';font-size:20px;margin-bottom:9px}
+.card p{font-size:14px;margin-bottom:18px}
+.card>a{color:var(--blue);font-size:13px;font-weight:700}
+.cta-section{text-align:center;padding:75px 20px;background:var(--navy);color:white}
+.cta-section h2{font-family:'Space Grotesk';font-size:clamp(30px,5vw,45px);margin:12px 0}
+.cta-section p{color:#b9c9dd;margin-bottom:25px}
+footer{padding:35px 9%;text-align:center;background:var(--surface);border-top:1px solid var(--border)}
+footer p{color:var(--muted);font-size:13px;margin:5px}
+footer small{color:var(--muted);font-size:11px}
+.page-hero{text-align:center;padding:95px 20px 85px;background:linear-gradient(120deg,#07152d,#0b2850);color:white}
+.page-hero h1{font-size:clamp(43px,6vw,65px)}
+.page-hero p{color:#c1d0e4}
+.portfolio-grid{align-items:start}
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.project-art{height:230px;padding:25px;display:flex;justify-content:space-between;align-items:center;font-family:'Space Grotesk';font-size:35px;font-weight:800;color:white;letter-spacing:-1px}
+.project-art b{font-size:13px;align-self:flex-start}
+.art-one{background:radial-gradient(circle at 70% 40%,#1d8fff,#07152d 65%)}
+.art-two{background:linear-gradient(135deg,#0a2849,#147fa4)}
+.art-three{background:linear-gradient(135deg,#20165d,#087b9b)}
+.project-info{padding:24px}
+.project-info p{font-size:13px;color:var(--muted)}
+.portfolio-note{text-align:center;font-size:12px;color:var(--muted);margin-top:30px}
+.pricing-grid{align-items:stretch}
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:30px;box-shadow:var(--shadow)}
+.price-card.featured{border:2px solid var(--blue);transform:translateY(-8px)}
+.price-card h2{font-family:'Space Grotesk';font-size:27px;margin:12px 0}
+.price-card>p{color:var(--muted);font-size:13px}
+.price-card .price{font-size:20px;font-weight:800;color:var(--blue);margin-bottom:10px}
+.price-card ul{list-style:none;margin:25px 0}
+.price-card li{padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.price-card li:before{content:'✓';color:var(--blue);margin-right:9px}
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-layout p{margin:15px 0}
+.about-visual{min-height:300px;border-radius:16px;background:linear-gradient(135deg,#07152d,#1268a5);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white}
+.about-symbol{font-family:'Space Grotesk';font-size:130px;font-weight:800;line-height:1}
+.about-symbol span{color:var(--cyan)}
+.about-visual p{color:#b8d6ef;font-size:11px;letter-spacing:3px}
+.values-section{padding-top:25px}
+.contact-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px}
+.contact-detail{display:flex;gap:15px;align-items:center;margin-top:25px}
+.contact-detail>span{font-size:23px;color:var(--blue)}
+.contact-detail b{font-size:14px}
+.contact-detail p{font-size:12px;color:var(--muted)}
+.contact-form{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:30px;box-shadow:var(--shadow)}
+.contact-form label{display:block;font-size:12px;font-weight:700;margin:13px 0 6px}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:12px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);outline:none}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:var(--blue)}
+.contact-form button{margin-top:20px}
+.form-note{font-size:11px;color:var(--muted);margin-top:13px}
+@media(max-width:1000px){
+.header{padding:14px 5%}
+nav{gap:12px}
+nav>a{font-size:11px}
+.theme-controls button{font-size:10px;padding:6px}
+.hero{padding:75px 6%;gap:25px}
+.section{padding:70px 6%}
+}
+@media(max-width:760px){
+.header{min-height:70px;flex-wrap:wrap}
+.menu-btn{display:block}
+nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:15px 0}
+nav.open{display:flex}
+nav>a{font-size:14px;padding:7px}
+.theme-controls{padding:7px 0}
+.theme-controls button{font-size:12px}
+.nav-cta{text-align:center}
+.hero{grid-template-columns:1fr;padding:65px 7%;text-align:center}
+.hero-content>p{margin:auto}
+.hero-buttons{justify-content:center}
+.hero-visual{margin-top:25px}
+.visual-card{min-height:350px}
+.stats{grid-template-columns:repeat(2,1fr);gap:25px}
+.cards{grid-template-columns:1fr}
+.section{padding:60px 7%}
+.page-hero{padding:75px 20px}
+.about-layout,.contact-layout{grid-template-columns:1fr;gap:35px}
+.price-card.featured{transform:none}
+.project-art{height:190px}
+            }
 
 
-/* Authentication pages - uses the existing MMDL theme variables */
-.auth-section{min-height:calc(100vh - 210px);padding:70px 20px;display:grid;place-items:center;background:var(--bg)}
-.auth-card{width:min(100%,480px);padding:38px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
-.auth-card h1{font-family:'Space Grotesk',sans-serif;font-size:34px;line-height:1.2;margin:10px 0}
-.auth-card>p{color:var(--muted);font-size:14px;margin-bottom:22px}
-.auth-card label{display:block;font-size:12px;font-weight:700;margin:14px 0 6px}
-.auth-card input{width:100%;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);outline:none}
+/* Installable app controls */
+.install-app-btn{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:13px 19px;font-weight:800;box-shadow:0 10px 30px rgba(0,70,180,.3);cursor:pointer}
+.install-app-btn[hidden]{display:none}
+.app-toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);z-index:60;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 16px;box-shadow:var(--shadow);font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
+.app-toast.show{opacity:1}
+
+
+/* MMDL account pages: extend the original design without replacing it. */
+.auth-section{min-height:calc(100vh - 190px);padding:78px 20px;display:grid;place-items:center;background:var(--bg)}
+.auth-card{width:min(100%,470px);padding:38px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
+.auth-card h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,5vw,42px);line-height:1.12;margin:15px 0}
+.auth-card>p{color:var(--muted);font-size:14px;margin:0 0 22px}
+.auth-card label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px}
+.auth-card input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);outline:none}
 .auth-card input:focus{border-color:var(--blue)}
-.auth-card button{width:100%;margin-top:20px}
+.auth-card form button{width:100%;margin-top:22px}
 .auth-message{display:none;margin-top:16px;padding:12px;border-radius:7px;background:var(--bg);border:1px solid var(--border);font-size:13px;color:var(--text);overflow-wrap:anywhere}
 .auth-message.show{display:block}
-.auth-switch{text-align:center;margin-top:18px;font-size:13px;color:var(--muted)}
+.auth-switch{text-align:center;margin-top:18px!important;font-size:13px!important;color:var(--muted)}
 .auth-switch a,.auth-back{color:var(--blue);font-weight:700}
 .auth-user{margin-top:18px;padding:14px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-@media(max-width:600px){.auth-section{padding:45px 16px}.auth-card{padding:26px 21px}.auth-card h1{font-size:29px}}
+@media(max-width:760px){.auth-section{padding:48px 16px}.auth-card{padding:27px 22px}}
