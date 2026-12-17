@@ -3,8 +3,8 @@ const APP_FILES = [
   "./", "./index.html", "./services.html", "./portfolio.html",
   "./pricing.html", "./about.html", "./contact.html", "./login.html",
   "./register.html", "./css/style.css", "./js/script.js",
-  "./js/supabase-config.js", "./js/auth.js", "./manifest.webmanifest",
-  "./assets/mmdl-icon.svg"
+  "./js/supabase-config.js", "./js/auth.js",
+  "./manifest.webmanifest", "./assets/mmdl-icon.svg"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
